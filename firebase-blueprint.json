@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "AreaRaw": {
+      "title": "Raw Area Data",
+      "description": "Initial data uploaded by user before AI processing",
+      "type": "object",
+      "properties": {
+        "location": { "type": "string" },
+        "issue_type": { "type": "string" },
+        "severity": { "type": "integer" },
+        "people_affected": { "type": "integer" },
+        "description": { "type": "string" },
+        "processed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["location", "issue_type", "severity", "people_affected", "description", "processed"]
+    },
+    "Area": {
+      "title": "Processed Area",
+      "description": "Area data after Gemini AI risk assessment",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "issue": { "type": "string" },
+        "severity": { "type": "integer" },
+        "people": { "type": "integer" },
+        "score": { "type": "integer" },
+        "urgency": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "reason": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "issue", "severity", "people", "score", "urgency", "reason", "location"]
+    },
+    "Resource": {
+      "title": "Resource",
+      "description": "Available resources like volunteers, kits, etc.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "available": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Available", "Low Stock", "Out of Stock"] }
+      },
+      "required": ["name", "type", "available", "status"]
+    }
+  },
+  "firestore": {
+    "areas_raw": {
+      "schema": "AreaRaw",
+      "description": "Collection of raw input data"
+    },
+    "areas": {
+      "schema": "Area",
+      "description": "Collection of AI-processed priority areas"
+    },
+    "resources": {
+      "schema": "Resource",
+      "description": "Collection of managed resources"
+    }
+  }
+}

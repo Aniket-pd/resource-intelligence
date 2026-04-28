@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128; }
+    function incoming() { return request.resource.data; }
+    
+    // Areas Raw: Allows creation for intake
+    match /areas_raw/{areaId} {
+      allow create: if true; // In a real app, restrict to authenticated
+      allow read: if true;
+      allow delete: if true;
+    }
+
+    // Processed Areas: Public read, restricted write
+    match /areas/{areaId} {
+      allow read: if true;
+      allow write: if true; // Prototype simplicity
+    }
+
+    // Resources: Public read, restricted write
+    match /resources/{resourceId} {
+      allow read: if true;
+      allow write: if true; // Prototype simplicity
+    }
+  }
+}

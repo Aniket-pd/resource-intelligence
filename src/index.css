@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-background: #F9FAFB;
+  --color-card: #FFFFFF;
+  --color-border-gray: #E5E7EB;
+  
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  
+  --color-critical: #EF4444;
+  --color-medium: #F59E0B;
+  --color-low: #22C55E;
+  --color-brand: #4F46E5; /* Adding a brand color for active states based on visual cues */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
